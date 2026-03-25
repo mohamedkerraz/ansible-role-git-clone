@@ -1,0 +1,15 @@
+- name: Create project directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ project_src }}"
+    state: directory
+    mode: "0700"
+
+- name: Clone repo
+  become: true
+  ansible.builtin.git:
+    repo: "{{ repo_address }}"
+    dest: "{{ project_src }}"
+    version: main
+    accept_newhostkey: true
+    key_file: /home/docker/.ssh/github.pem
